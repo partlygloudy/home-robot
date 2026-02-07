@@ -1,10 +1,12 @@
 [Unit]
 Description=Robot Master Service
 After=network.target
+Wants=robot-health.service robot-ui.service robot-motor-control.service
+Before=robot-health.service robot-ui.service robot-motor-control.service
 
 [Service]
 Type=oneshot
-ExecStart=/home/jake/robot/scripts/run.sh
+ExecStart=/bin/echo "Robot master service started."
 RemainAfterExit=yes
 User=jake
 Group=jake

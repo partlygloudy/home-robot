@@ -15,7 +15,6 @@ git pull origin main
 
 # Call the build script of each component
 for service in "${SERVICES[@]}"; do
-    echo "Building $service service..."
     "$SOURCE_DIR/services/$service/build.sh"
 done
 
