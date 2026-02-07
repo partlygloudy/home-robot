@@ -1,0 +1,15 @@
+[Unit]
+Description=Robot UI Service
+After=network.target
+PartOf=robot.service
+
+[Service]
+Type=simple
+ExecStart=/home/jake/robot/services/ui/run.sh
+Restart=on-failure
+RestartSec=5
+User=jake
+Group=jake
+
+[Install]
+WantedBy=multi-user.target

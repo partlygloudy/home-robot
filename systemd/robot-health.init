@@ -1,0 +1,15 @@
+[Unit]
+Description=Robot Health Monitoring Service
+After=network.target
+PartOf=robot.service
+
+[Service]
+Type=simple
+ExecStart=/home/jake/robot/services/health/run.sh
+Restart=on-failure
+RestartSec=5
+User=jake
+Group=jake
+
+[Install]
+WantedBy=multi-user.target
